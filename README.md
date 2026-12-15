@@ -28,6 +28,7 @@ La plus récente en haut. Chaque changement s'annule sans root.
 
 | Version | Date | Thème | Ce qui a changé | Résultat |
 |:---:|:---:|---|---|---|
+| **1.6** | 15/12/2026 | 🚀 Démarrage et Torque | • SplitHelper 1.5 lance Torque en arrière-plan au démarrage, sans l'afficher, et le protège de l'économie de batterie. L'appli AutoStart n'est plus utile et est retirée<br>• 6 applis qui se relançaient malgré la pause (3 services de statistiques Qualcomm, store, guide et `lzylog` Cartizan) retirées pour l'utilisateur (`pm uninstall -k --user 0`)<br>• Point d'accès Wi-Fi vérifié : éteint, aucun service ne le rallume | Torque n'apparaît plus à l'écran et reste actif (3 redémarrages)<br>≈ 45 Mo libérés<br>Démarrage mesuré : ≈ 31 s jusqu'à l'accueil (incompressible sans root) |
 | **1.5** | 15/12/2026 | 📲 Applis, Bluetooth, accueil, sauvegarde | • OttoClaude 0.22 et Génépi Ops 1.9 installées (aucune connexion faite à la place du propriétaire)<br>• Home Assistant n'a plus le droit de chercher en boucle des appareils Bluetooth (`BLUETOOTH_SCAN` retiré)<br>• Accueil : tuile « Caméras » vers Home Assistant, nouvelles tuiles Génépi Ops, Belib' et Musicolet<br>• Sauvegarde automatique de la configuration sur le serveur de la maison, avec script de restauration<br>• Écran de démarrage : étudié, non modifié (demanderait root ou reflash) | Bluetooth : **14 % → 0,2 %** du processeur<br>Écran partagé toujours OK |
 | **1.4** | 15/12/2026 | ⚙️ Réglages | • CloudSIM coupé (`com.ucloudlink.uservice`, `com.cartizan.simhelper`), le boîtier a sa propre SIM<br>• Animations Android 1 → 0,5<br>• Bouton Assistant de la barre du bas → Gemini (`persist.ctz.dock.custom_app`) | SIM et 4G toujours OK<br>Interface plus vive |
 | **1.3** | 15/12/2026 | 🪟 Écran partagé réparé | • Cause : seul le bureau d'origine Ottocast exécute l'ordre du bouton, et seulement s'il a été ouvert depuis le démarrage<br>• Petite appli **SplitHelper** (13 Ko, sans Internet) qui le réveille au démarrage et relance l'ordre | Marche après chaque redémarrage (5 tests)<br>Haut/bas sur l'écran de la voiture |
@@ -52,3 +53,4 @@ La plus récente en haut. Chaque changement s'annule sans root.
 | Bouton Assistant | `adb shell setprop persist.ctz.dock.custom_app com.google.android.apps.googleassistant` |
 | Animations | `adb shell settings put global window_animation_scale 1` (idem `transition_animation_scale`, `animator_duration_scale`) |
 | SplitHelper | `adb uninstall net.kianouch.splithelper` |
+| Appli système retirée pour l'utilisateur | `adb shell cmd package install-existing <paquet>` |
