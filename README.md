@@ -1,4 +1,4 @@
-# Ottocast-Pimp
+# Pimp my Ottocast P3 Pro
 
 Améliorations d'un boîtier **Ottocast OttoAibox P3 Pro** (Android 13, firmware A0611 Europe) branché sur une Renault Captur E-Tech.
 
